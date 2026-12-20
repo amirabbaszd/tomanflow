@@ -1531,43 +1531,39 @@
             </div>
           </div>
 
-          <!-- Compact Balance + Today Summary -->
-          <div class="mini-stats-grid">
-            <div class="glass-card balance-card">
-              <div style="min-width:0;">
-                <div class="balance-label">باقیمانده بودجه ماه</div>
-                <div class="balance-val" id="homeRemainingVal">۰</div>
-                <div class="balance-sub" id="homeBudgetSub">از سقف ۰ ت</div>
+          <!-- Compact Cashflow Hero Card (Moniqo-style, no forced budget cap) -->
+          <div class="glass-card" style="padding:16px;margin-bottom:13px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <div>
+                <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600;margin-bottom:3px;">تراز این ماه (درآمد − هزینه)</div>
+                <div id="homeNetBalanceVal" style="font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-0.02em;">۰ <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">تومان</span></div>
               </div>
-              <div class="mini-ring">
-                <svg viewBox="0 0 64 64">
-                  <circle class="mini-ring-track" cx="32" cy="32" r="26"></circle>
-                  <circle class="mini-ring-prog" id="homeMiniRing" cx="32" cy="32" r="26" stroke="#10B981"></circle>
-                </svg>
-                <div class="mini-ring-pct" id="homeMiniPct">۰٪</div>
+              <div style="text-align:left;">
+                <div style="font-size:10.5px;color:var(--text-secondary);">خرج امروز</div>
+                <div id="todayExpenseVal" style="font-size:14px;font-weight:800;color:var(--coral-soft);">۰ ت</div>
+                <div id="homeTxCountBadge" style="font-size:10px;color:var(--text-tertiary);margin-top:2px;">۰ تراکنش</div>
               </div>
             </div>
 
-            <div class="glass-card today-card">
-              <div style="font-size:11px;font-weight:800;margin-bottom:2px;">امروز</div>
-              <div class="today-row">
-                <span>هزینه</span>
-                <strong id="todayExpenseVal" style="color:var(--coral-soft);">۰ ت</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="padding:10px 12px;border-radius:15px;background:var(--glass-bg-subtle);border:1px solid var(--glass-border);">
+                <div style="font-size:10.5px;color:var(--text-secondary);margin-bottom:2px;">درآمد کل</div>
+                <div id="homeIncomeVal" style="font-size:14px;font-weight:800;color:var(--emerald-soft);">۰ ت</div>
               </div>
-              <div class="today-row">
-                <span>درآمد</span>
-                <strong id="todayIncomeVal" style="color:var(--emerald-soft);">۰ ت</strong>
+              <div style="padding:10px 12px;border-radius:15px;background:var(--glass-bg-subtle);border:1px solid var(--glass-border);">
+                <div style="font-size:10.5px;color:var(--text-secondary);margin-bottom:2px;">هزینه کل</div>
+                <div id="homeExpenseVal" style="font-size:14px;font-weight:800;color:var(--coral-soft);">۰ ت</div>
               </div>
             </div>
-          </div>
 
-          <!-- Daily Safe-to-Spend Strip -->
-          <div class="glass-card daily-safe-strip">
-            <div>
-              <div class="daily-safe-left">سهم امروز (خرج مجاز روزانه)</div>
-              <div class="daily-safe-sub" id="dailyDaysLeftText">—</div>
+            <!-- Optional budget progress strip (ONLY visible when user manually sets a budget > 0 in Settings) -->
+            <div id="optionalBudgetStrip" class="hidden" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--divider);">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;margin-bottom:5px;">
+                <span id="optBudgetLabel" style="color:var(--text-secondary);">سقف بودجه اختیاری</span>
+                <strong id="optBudgetDaily"></strong>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="optBudgetFill" style="width:0%;background:#10B981;"></div></div>
             </div>
-            <div class="daily-safe-num" id="dailySafeVal">۰ ت</div>
           </div>
 
           <!-- Recent Transactions -->
@@ -1661,8 +1657,8 @@
           <div class="glass-card chart-card">
             <div class="chart-header">
               <div>
-                <div class="chart-title">مصرف در برابر سقف هر دسته</div>
-                <div class="chart-sub">قابل ویرایش از تب دسته‌بندی‌ها</div>
+                <div class="chart-title">سهم هزینه هر دسته</div>
+                <div class="chart-sub">سقف ماهانه فقط در صورت تنظیم نمایش داده می‌شود</div>
               </div>
               <button class="section-action" data-nav="categories">مدیریت</button>
             </div>
@@ -1867,10 +1863,10 @@
             </div>
             <div class="settings-row">
               <div>
-                <div style="font-size:13px;font-weight:700;">سقف بودجه کل ماه</div>
-                <div style="font-size:10.5px;color:var(--text-secondary);">به تومان</div>
+                <div style="font-size:13px;font-weight:700;">سقف بودجه ماهانه (اختیاری)</div>
+                <div style="font-size:10.5px;color:var(--text-secondary);">۰ یا خالی = بدون محدودیت</div>
               </div>
-              <input type="text" inputmode="numeric" id="totalBudgetInput" class="limit-input" />
+              <input type="text" inputmode="numeric" id="totalBudgetInput" class="limit-input" placeholder="بدون سقف" />
             </div>
           </div>
 
@@ -2071,14 +2067,14 @@
 
       function buildDefaultCategories() {
         return [
-          { id: 'food', name: 'خوراک', emoji: '🍔', color: '#F97316', type: 'expense', limit: 6500000 },
-          { id: 'transport', name: 'رفت‌وآمد', emoji: '🚕', color: '#3B82F6', type: 'expense', limit: 2500000 },
-          { id: 'shopping', name: 'فروشگاه', emoji: '🛍️', color: '#EC4899', type: 'expense', limit: 5000000 },
-          { id: 'bills', name: 'قبض', emoji: '⚡', color: '#EAB308', type: 'expense', limit: 2200000 },
-          { id: 'fun', name: 'تفریح', emoji: '🎬', color: '#8B5CF6', type: 'expense', limit: 3000000 },
-          { id: 'health', name: 'سلامت', emoji: '💊', color: '#14B8A6', type: 'expense', limit: 2000000 },
-          { id: 'clothing', name: 'پوشاک', emoji: '👕', color: '#06B6D4', type: 'expense', limit: 3500000 },
-          { id: 'other', name: 'متفرقه', emoji: '📦', color: '#64748B', type: 'expense', limit: 1800000 },
+          { id: 'food', name: 'خوراک', emoji: '🍔', color: '#F97316', type: 'expense', limit: 0 },
+          { id: 'transport', name: 'رفت‌وآمد', emoji: '🚕', color: '#3B82F6', type: 'expense', limit: 0 },
+          { id: 'shopping', name: 'فروشگاه', emoji: '🛍️', color: '#EC4899', type: 'expense', limit: 0 },
+          { id: 'bills', name: 'قبض', emoji: '⚡', color: '#EAB308', type: 'expense', limit: 0 },
+          { id: 'fun', name: 'تفریح', emoji: '🎬', color: '#8B5CF6', type: 'expense', limit: 0 },
+          { id: 'health', name: 'سلامت', emoji: '💊', color: '#14B8A6', type: 'expense', limit: 0 },
+          { id: 'clothing', name: 'پوشاک', emoji: '👕', color: '#06B6D4', type: 'expense', limit: 0 },
+          { id: 'other', name: 'متفرقه', emoji: '📦', color: '#64748B', type: 'expense', limit: 0 },
           { id: 'salary', name: 'حقوق', emoji: '💰', color: '#10B981', type: 'income', limit: 0 },
           { id: 'freelance', name: 'پروژه جانبی', emoji: '💻', color: '#3B82F6', type: 'income', limit: 0 },
           { id: 'other_inc', name: 'سایر درآمد', emoji: '🎉', color: '#8B5CF6', type: 'income', limit: 0 }
@@ -2164,7 +2160,7 @@
           ambientAnim: true,
           density: 'cozy',
           roundness: 'modern',
-          totalBudget: 25000000,
+          totalBudget: 0,
           categories: buildDefaultCategories(),
           transactions: buildSampleTransactions()
         };
@@ -2186,7 +2182,7 @@
             ambientAnim: p.ambientAnim !== false,
             density: p.density === 'compact' ? 'compact' : 'cozy',
             roundness: ['sharp', 'modern', 'pill'].includes(p.roundness) ? p.roundness : 'modern',
-            totalBudget: Number(p.totalBudget) > 0 ? Number(p.totalBudget) : 25000000,
+            totalBudget: Number(p.totalBudget) > 0 ? Number(p.totalBudget) : 0,
             categories: p.categories,
             transactions: p.transactions
           };
@@ -2361,12 +2357,14 @@
           }
         });
 
-        const budget = Math.max(1, Number(state.totalBudget) || 25000000);
-        const remaining = budget - totalExpense;
-        const percentUsed = Math.round((totalExpense / budget) * 100);
-        const dailySafe = remaining > 0 ? Math.floor(remaining / monthInfo.remainingDays) : 0;
+        const netBalance = totalIncome - totalExpense;
+        const hasBudget = Number(state.totalBudget) > 0;
+        const budget = hasBudget ? Number(state.totalBudget) : 0;
+        const remaining = hasBudget ? budget - totalExpense : netBalance;
+        const percentUsed = hasBudget ? Math.round((totalExpense / budget) * 100) : 0;
+        const dailySafe = hasBudget && remaining > 0 ? Math.floor(remaining / monthInfo.remainingDays) : 0;
 
-        return { monthInfo, budget, totalIncome, totalExpense, todayExpense, todayIncome, remaining, percentUsed, dailySafe, spentByCat };
+        return { monthInfo, hasBudget, budget, netBalance, totalIncome, totalExpense, todayExpense, todayIncome, remaining, percentUsed, dailySafe, txCount: state.transactions.length, spentByCat };
       }
 
       function statusColor(pct) {
@@ -2774,31 +2772,33 @@
 
       function renderHome() {
         const s = computeSummary();
-        const st = statusColor(s.percentUsed);
 
         document.getElementById('headerDateLabel').textContent =
           `${toFaDigits(s.monthInfo.jd)} ${s.monthInfo.monthName} ${toFaDigits(s.monthInfo.jy)}`;
 
-        const remEl = document.getElementById('homeRemainingVal');
-        remEl.textContent = formatCompactToman(s.remaining) + ' ت';
-        remEl.style.color = s.remaining < 0 ? 'var(--coral-soft)' : 'var(--text-primary)';
-        document.getElementById('homeBudgetSub').textContent = `از سقف ${formatCompactToman(s.budget)} ت`;
+        const netEl = document.getElementById('homeNetBalanceVal');
+        const netSign = s.netBalance > 0 ? '+' : '';
+        netEl.innerHTML = `${netSign}${formatToman(s.netBalance)} <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">تومان</span>`;
+        netEl.style.color = s.netBalance < 0 ? 'var(--coral-soft)' : (s.netBalance > 0 ? 'var(--emerald-soft)' : 'var(--text-primary)');
 
-        const circ = 2 * Math.PI * 26;
-        const ring = document.getElementById('homeMiniRing');
-        ring.style.strokeDasharray = String(circ);
-        ring.style.strokeDashoffset = String(circ * (1 - Math.max(0, Math.min(100, s.percentUsed)) / 100));
-        ring.style.stroke = st.color;
-        document.getElementById('homeMiniPct').textContent = `${toFaDigits(Math.max(0, s.percentUsed))}٪`;
+        document.getElementById('homeIncomeVal').textContent = `${formatToman(s.totalIncome)} ت`;
+        document.getElementById('homeExpenseVal').textContent = `${formatToman(s.totalExpense)} ت`;
+        document.getElementById('todayExpenseVal').textContent = `${formatCompactToman(s.todayExpense)} ت`;
+        document.getElementById('homeTxCountBadge').textContent = `${toFaDigits(s.txCount)} تراکنش`;
 
-        document.getElementById('todayExpenseVal').textContent = formatCompactToman(s.todayExpense) + ' ت';
-        document.getElementById('todayIncomeVal').textContent = formatCompactToman(s.todayIncome) + ' ت';
-
-        const dailyEl = document.getElementById('dailySafeVal');
-        dailyEl.textContent = `${formatToman(s.dailySafe)} ت`;
-        dailyEl.className = 'daily-safe-num' + (st.cls ? ' ' + st.cls : '');
-        document.getElementById('dailyDaysLeftText').textContent =
-          s.remaining > 0 ? `${toFaDigits(s.monthInfo.remainingDays)} روز تا پایان ${s.monthInfo.monthName}` : 'سقف بودجه این ماه پر شده';
+        const optStrip = document.getElementById('optionalBudgetStrip');
+        if (s.hasBudget) {
+          optStrip.classList.remove('hidden');
+          const st = statusColor(s.percentUsed);
+          document.getElementById('optBudgetLabel').textContent = `مصرف: ${toFaDigits(Math.max(0, s.percentUsed))}٪ از سقف ${formatCompactToman(s.budget)} ت`;
+          document.getElementById('optBudgetDaily').textContent = s.remaining > 0 ? `سهم امروز: ${formatCompactToman(s.dailySafe)} ت` : 'سقف پر شده';
+          document.getElementById('optBudgetDaily').style.color = st.color;
+          const fill = document.getElementById('optBudgetFill');
+          fill.style.width = `${Math.min(100, Math.max(2, s.percentUsed))}%`;
+          fill.style.background = st.color;
+        } else {
+          optStrip.classList.add('hidden');
+        }
 
         renderQuickCatPills();
 
@@ -3212,19 +3212,20 @@
           .map(c => {
             const spent = s.spentByCat[c.id] || 0;
             const limit = Number(c.limit) || 0;
-            const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
+            const sharePct = s.totalExpense > 0 ? Math.round((spent / s.totalExpense) * 100) : 0;
+            const pct = limit > 0 ? Math.round((spent / limit) * 100) : sharePct;
             const color = limit > 0 ? (pct >= 100 ? '#F43F5E' : pct >= 75 ? '#F59E0B' : c.color) : c.color;
             const pctCls = limit > 0 ? (pct >= 100 ? 'danger' : pct >= 75 ? 'warn' : '') : '';
+            const rightMeta = limit > 0
+              ? `<span><strong>${formatCompactToman(spent)}</strong> / ${formatCompactToman(limit)} ت</span><span class="cat-pct ${pctCls}">${toFaDigits(pct)}٪</span>`
+              : `<span><strong>${formatToman(spent)} ت</strong></span><span class="cat-pct">${toFaDigits(sharePct)}٪</span>`;
             return `
               <div class="cat-prog-item">
                 <div class="cat-prog-head">
                   <div class="cat-prog-name"><span>${c.emoji}</span><span>${escapeHtml(c.name)}</span></div>
-                  <div class="cat-prog-nums">
-                    <span><strong>${formatCompactToman(spent)}</strong>${limit > 0 ? ` / ${formatCompactToman(limit)} ت` : ' ت'}</span>
-                    ${limit > 0 ? `<span class="cat-pct ${pctCls}">${toFaDigits(pct)}٪</span>` : ''}
-                  </div>
+                  <div class="cat-prog-nums">${rightMeta}</div>
                 </div>
-                <div class="progress-bar"><div class="progress-fill" style="width:${limit > 0 ? Math.min(100, pct) : (spent > 0 ? 100 : 0)}%;background:${color};"></div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, pct)}%;background:${color};"></div></div>
               </div>`;
           }).join('');
       }
@@ -3245,8 +3246,8 @@
         const preset = getActiveThemePreset();
         const seed = JSON.stringify(buildWidgetSnapshot(), null, 2);
         return `// Variables used by Scriptable.
-// TomanFlow Interactive Widget — Tap to Quick Add (+ هزینه / + درآمد)
-// Saves directly to iCloud Drive (tomanflow_data.json) — No Mac/Xcode needed!
+// TomanFlow Interactive Widget — Cashflow Balance + Tap to Quick Add
+// Safe iCloud Drive + Local fallback — No Mac/Xcode needed!
 
 const SEED_DATA = ${seed};
 const FILE_NAME = "tomanflow_data.json";
@@ -3265,22 +3266,39 @@ const todayIso = () => {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 };
 
-const fm = FileManager.iCloud();
-const filePath = fm.joinPath(fm.documentsDirectory(), FILE_NAME);
+// Safe storage: tries iCloud Drive first, falls back to local storage if iCloud is off
+function getStorage() {
+  try {
+    const icloud = FileManager.iCloud();
+    const dir = icloud.documentsDirectory();
+    if (dir) return { fm: icloud, filePath: icloud.joinPath(dir, FILE_NAME), isCloud: true };
+  } catch (e) {}
+  const local = FileManager.local();
+  return { fm: local, filePath: local.joinPath(local.documentsDirectory(), FILE_NAME), isCloud: false };
+}
+
+const storage = getStorage();
 
 async function loadData() {
   try {
-    if (fm.fileExists(filePath)) {
-      await fm.downloadFileFromiCloud(filePath);
-      return JSON.parse(fm.readString(filePath));
+    if (storage.fm.fileExists(storage.filePath)) {
+      if (storage.isCloud) {
+        try { await storage.fm.downloadFileFromiCloud(storage.filePath); } catch (e) {}
+      }
+      const raw = storage.fm.readString(storage.filePath);
+      if (raw) return JSON.parse(raw);
     }
   } catch (e) {}
-  fm.writeString(filePath, JSON.stringify(SEED_DATA));
-  return SEED_DATA;
+  try {
+    storage.fm.writeString(storage.filePath, JSON.stringify(SEED_DATA));
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(SEED_DATA));
 }
 
 function saveData(data) {
-  fm.writeString(filePath, JSON.stringify(data));
+  try {
+    storage.fm.writeString(storage.filePath, JSON.stringify(data));
+  } catch (e) {}
 }
 
 async function promptQuickAdd(data) {
@@ -3318,98 +3336,92 @@ async function promptQuickAdd(data) {
   if (!amount) return false;
   const note = (inputAlert.textFieldValue(1) || "").trim();
 
+  if (!Array.isArray(data.transactions)) data.transactions = [];
   data.transactions.unshift({
     id: "w_" + Date.now(),
     type: txType,
     category: catId,
-    amount,
-    note,
+    amount: amount,
+    note: note,
     date: todayIso()
   });
   saveData(data);
   return true;
 }
 
-function makeBar(pct, hex, w, h) {
-  const ctx = new DrawContext();
-  ctx.size = new Size(w, h); ctx.opaque = false; ctx.respectScreenScale = true;
-  ctx.setFillColor(new Color("#94A3B8", 0.25));
-  const bg = new Path(); bg.addRoundedRect(new Rect(0, 0, w, h), h / 2, h / 2);
-  ctx.addPath(bg); ctx.fillPath();
-  const fw = Math.max(h, Math.min(w, w * Math.max(0, Math.min(100, pct)) / 100));
-  ctx.setFillColor(new Color(hex));
-  const fg = new Path(); fg.addRoundedRect(new Rect(0, 0, fw, h), h / 2, h / 2);
-  ctx.addPath(fg); ctx.fillPath();
-  return ctx.getImage();
+async function main() {
+  const data = await loadData();
+  if (!config.runsInWidget) {
+    await promptQuickAdd(data);
+  }
+
+  const today = todayIso();
+  const txs = data.transactions || [];
+  const totalInc = txs.filter(t => t.type === "income").reduce((a, t) => a + (Number(t.amount) || 0), 0);
+  const totalExp = txs.filter(t => t.type === "expense").reduce((a, t) => a + (Number(t.amount) || 0), 0);
+  const net = totalInc - totalExp;
+  const todayExp = txs.filter(t => t.type === "expense" && t.date === today).reduce((a, t) => a + (Number(t.amount) || 0), 0);
+  const isMed = config.widgetFamily === "medium";
+
+  const w = new ListWidget();
+  const grad = new LinearGradient();
+  grad.locations = [0, 1];
+  grad.colors = [new Color("${preset.bgTop}"), new Color("${preset.bgBottom}")];
+  w.backgroundGradient = grad;
+  w.setPadding(13, 14, 13, 14);
+  try {
+    w.url = "scriptable:///run?scriptName=" + encodeURIComponent(Script.name());
+  } catch (e) {}
+
+  const top = w.addStack();
+  top.centerAlignContent();
+  const ttl = top.addText("تومان‌فلو");
+  ttl.font = Font.boldSystemFont(isMed ? 14 : 12.5);
+  ttl.textColor = new Color("${preset.widgetText}");
+  top.addSpacer();
+  const td = top.addText("امروز: " + fmtShort(todayExp));
+  td.font = Font.semiboldSystemFont(10.5);
+  td.textColor = new Color("#FB7185");
+
+  w.addSpacer(8);
+  const rl = w.addText("تراز این ماه");
+  rl.font = Font.mediumSystemFont(10);
+  rl.textColor = new Color("${preset.widgetMuted}");
+  const rv = w.addText((net > 0 ? "+" : "") + fmt(net) + " ت");
+  rv.font = Font.heavySystemFont(isMed ? 22 : 16);
+  rv.textColor = net < 0 ? new Color("#FB7185") : new Color("#34D399");
+  rv.minimumScaleFactor = 0.65;
+
+  w.addSpacer(10);
+
+  const row = w.addStack();
+  const expBox = row.addStack();
+  expBox.backgroundColor = new Color("#F43F5E", 0.20);
+  expBox.cornerRadius = 9;
+  expBox.setPadding(5, 8, 5, 8);
+  const eb = expBox.addText("هزینه: " + fmtShort(totalExp));
+  eb.font = Font.boldSystemFont(10);
+  eb.textColor = new Color("#FB7185");
+  if (isMed) {
+    row.addSpacer();
+    const incBox = row.addStack();
+    incBox.backgroundColor = new Color("#10B981", 0.20);
+    incBox.cornerRadius = 9;
+    incBox.setPadding(5, 8, 5, 8);
+    const ib = incBox.addText("درآمد: " + fmtShort(totalInc));
+    ib.font = Font.boldSystemFont(10);
+    ib.textColor = new Color("#34D399");
+  }
+
+  if (config.runsInWidget) {
+    Script.setWidget(w);
+  } else {
+    await w.presentMedium();
+  }
+  Script.complete();
 }
 
-const data = await loadData();
-if (!config.runsInWidget) {
-  await promptQuickAdd(data);
-}
-
-const today = todayIso();
-const txs = data.transactions || [];
-const totalExp = txs.filter(t => t.type === "expense").reduce((a, t) => a + (Number(t.amount) || 0), 0);
-const todayExp = txs.filter(t => t.type === "expense" && t.date === today).reduce((a, t) => a + (Number(t.amount) || 0), 0);
-const todayInc = txs.filter(t => t.type === "income" && t.date === today).reduce((a, t) => a + (Number(t.amount) || 0), 0);
-const budget = Math.max(1, Number(data.totalBudget) || 25000000);
-const rem = budget - totalExp;
-const pct = Math.max(0, Math.round((totalExp / budget) * 100));
-const accent = pct >= 100 ? "#F43F5E" : pct >= 75 ? "#F59E0B" : "#10B981";
-const isMed = config.widgetFamily === "medium";
-
-const w = new ListWidget();
-const grad = new LinearGradient();
-grad.locations = [0, 1];
-grad.colors = [new Color("${preset.bgTop}"), new Color("${preset.bgBottom}")];
-w.backgroundGradient = grad;
-w.setPadding(13, 14, 13, 14);
-w.url = "scriptable:///run?scriptName=" + encodeURIComponent(Script.name());
-
-const top = w.addStack();
-top.centerAlignContent();
-const ttl = top.addText("تومان‌فلو");
-ttl.font = Font.boldSystemFont(isMed ? 14 : 12.5);
-ttl.textColor = new Color("${preset.widgetText}");
-top.addSpacer();
-const badge = top.addText(toFa(pct) + "٪");
-badge.font = Font.boldSystemFont(11);
-badge.textColor = new Color(accent);
-
-w.addSpacer(6);
-const rl = w.addText("باقیمانده بودجه");
-rl.font = Font.mediumSystemFont(10); rl.textColor = new Color("${preset.widgetMuted}");
-const rv = w.addText(fmt(rem) + " ت");
-rv.font = Font.blackSystemFont(isMed ? 21 : 16);
-rv.textColor = rem < 0 ? new Color("#FB7185") : new Color("${preset.widgetText}");
-rv.minimumScaleFactor = 0.65;
-
-w.addSpacer(6);
-const bi = w.addImage(makeBar(pct, accent, isMed ? 310 : 140, 7));
-bi.centerAlignImage();
-w.addSpacer(7);
-
-const btnRow = w.addStack();
-const expBox = btnRow.addStack();
-expBox.backgroundColor = new Color("#F43F5E", 0.22);
-expBox.cornerRadius = 9;
-expBox.setPadding(5, 8, 5, 8);
-const eb = expBox.addText("− امروز: " + fmtShort(todayExp));
-eb.font = Font.boldSystemFont(10); eb.textColor = new Color("#FB7185");
-if (isMed) {
-  btnRow.addSpacer();
-  const incBox = btnRow.addStack();
-  incBox.backgroundColor = new Color("#10B981", 0.22);
-  incBox.cornerRadius = 9;
-  incBox.setPadding(5, 8, 5, 8);
-  const ib = incBox.addText("+ امروز: " + fmtShort(todayInc));
-  ib.font = Font.boldSystemFont(10); ib.textColor = new Color("#34D399");
-}
-
-if (config.runsInWidget) Script.setWidget(w);
-else await w.presentMedium();
-Script.complete();`;
+main();`;
       }
 
       function renderWidgetModal() {
@@ -3427,18 +3439,15 @@ Script.complete();`;
         sm.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="font-size:12px;font-weight:800;">تومان‌فلو</span>
-            <span style="font-size:10.5px;font-weight:800;color:${st.color};">${toFaDigits(Math.max(0, s.percentUsed))}٪</span>
+            <span style="font-size:9.5px;font-weight:700;color:#FB7185;">امروز ${formatCompactToman(s.todayExpense)}</span>
           </div>
           <div>
-            <div style="font-size:9.5px;opacity:0.65;">باقیمانده بودجه</div>
-            <div style="font-size:16.5px;font-weight:900;line-height:1.15;">${formatToman(s.remaining)} <span style="font-size:9.5px;opacity:0.7;">ت</span></div>
+            <div style="font-size:9.5px;opacity:0.65;">تراز این ماه</div>
+            <div style="font-size:16px;font-weight:900;line-height:1.15;color:${s.netBalance < 0 ? '#FB7185' : '#34D399'};">${s.netBalance > 0 ? '+' : ''}${formatCompactToman(s.netBalance)} ت</div>
           </div>
-          <div>
-            <div class="w-bar"><div class="w-bar-fill" style="width:${Math.min(100, Math.max(4, s.percentUsed))}%;background:${st.color};"></div></div>
-            <div class="w-tap-row">
-              <button type="button" class="w-tap-btn exp" data-w-quick="expense">+ هزینه</button>
-              <button type="button" class="w-tap-btn inc" data-w-quick="income">+ درآمد</button>
-            </div>
+          <div class="w-tap-row">
+            <button type="button" class="w-tap-btn exp" data-w-quick="expense">+ هزینه</button>
+            <button type="button" class="w-tap-btn inc" data-w-quick="income">+ درآمد</button>
           </div>`;
 
         const md = document.getElementById('widgetPreviewMedium');
@@ -3447,13 +3456,16 @@ Script.complete();`;
         md.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="font-size:13px;font-weight:800;">تومان‌فلو • ${s.monthInfo.monthName}</span>
-            <span style="font-size:10.5px;font-weight:800;color:${st.color};">امروز: ${formatCompactToman(s.todayExpense)} ت</span>
+            <span style="font-size:10.5px;font-weight:700;color:#FB7185;">خرج امروز: ${formatCompactToman(s.todayExpense)} ت</span>
           </div>
           <div>
-            <div style="font-size:10px;opacity:0.65;">باقیمانده از ${formatToman(s.budget, true)}</div>
-            <div style="font-size:21px;font-weight:900;margin-top:2px;">${formatToman(s.remaining)} <span style="font-size:11.5px;opacity:0.7;">تومان</span></div>
+            <div style="font-size:10px;opacity:0.65;">تراز (درآمد − هزینه)</div>
+            <div style="font-size:21px;font-weight:900;margin-top:2px;color:${s.netBalance < 0 ? '#FB7185' : '#34D399'};">${s.netBalance > 0 ? '+' : ''}${formatToman(s.netBalance)} <span style="font-size:11.5px;opacity:0.7;">تومان</span></div>
           </div>
-          <div class="w-bar"><div class="w-bar-fill" style="width:${Math.min(100, Math.max(3, s.percentUsed))}%;background:${st.color};"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;opacity:0.85;">
+            <span style="color:#FB7185;">هزینه: ${formatCompactToman(s.totalExpense)} ت</span>
+            <span style="color:#34D399;">درآمد: ${formatCompactToman(s.totalIncome)} ت</span>
+          </div>
           <div class="w-tap-row">
             <button type="button" class="w-tap-btn exp" data-w-quick="expense">− ثبت سریع هزینه</button>
             <button type="button" class="w-tap-btn inc" data-w-quick="income">+ ثبت سریع درآمد</button>
@@ -3495,7 +3507,7 @@ Script.complete();`;
        * 13. SETTINGS & BACKUP
        * ===================================================================== */
       function openSettingsModal() {
-        document.getElementById('totalBudgetInput').value = formatEnCommas(state.totalBudget);
+        document.getElementById('totalBudgetInput').value = state.totalBudget > 0 ? formatEnCommas(state.totalBudget) : '';
         document.getElementById('confirmBox').classList.remove('show');
         document.getElementById('importPanel').classList.add('hidden');
         pendingConfirmAction = null;
@@ -3681,9 +3693,9 @@ Script.complete();`;
         });
         document.getElementById('saveSettingsBtn').addEventListener('click', () => {
           const v = parseTomanInput(totalBudgetInp.value);
-          if (v > 0) state.totalBudget = v;
+          state.totalBudget = v > 0 ? v : 0;
           saveState(); closeSettingsModal(); renderAll();
-          showToast('سقف بودجه کل ذخیره شد');
+          showToast(state.totalBudget > 0 ? 'سقف بودجه اختیاری ذخیره شد' : 'سقف بودجه غیرفعال شد');
         });
         document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJson);
         document.getElementById('toggleImportBtn').addEventListener('click', () => document.getElementById('importPanel').classList.toggle('hidden'));
@@ -3696,7 +3708,7 @@ Script.complete();`;
           r.readAsText(file);
         });
         document.getElementById('askResetSampleBtn').addEventListener('click', () => askConfirm('دسته‌بندی‌ها و تراکنش‌ها به حالت نمونه اولیه بازنشانی می‌شوند. ادامه می‌دهید؟', () => {
-          state.totalBudget = 25000000;
+          state.totalBudget = 0;
           state.categories = buildDefaultCategories();
           state.transactions = buildSampleTransactions();
           saveState(); closeSettingsModal(); renderAll();
